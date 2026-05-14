@@ -276,7 +276,3 @@ and to evaluate whether the same pattern fits WDR's MCDN delivery model. The
 session-via-URL approach turned out to be a remarkably clean fit for live
 streaming SSAI — no state, fully CDN-cacheable segments, only the variant
 manifest is per-second-unique.
-
-## License
-
-MIT (suggested — adjust to your org's policy before publishing).
