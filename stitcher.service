@@ -1,0 +1,37 @@
+[Unit]
+Description=SSAI HLS preroll stitcher (PoC)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=stitcher
+Group=stitcher
+WorkingDirectory=/opt/stitcher
+ExecStart=/opt/stitcher/stitcher \
+  -listen :8080 \
+  -master https://wdrhf.akamaized.net/hls/live/2027955/1live/master.m3u8 \
+  -preroll https://sportschau-radio.ard-mcdn.de/plogo/preroll4sec96k.ts \
+  -preroll-dur 4.0 \
+  -lead-in 0 \
+  -v
+
+Restart=on-failure
+RestartSec=2s
+StandardOutput=journal
+StandardError=journal
+
+# Tighten the sandbox a bit — outbound HTTPS only, no privileges
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target
